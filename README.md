@@ -12,7 +12,7 @@ Copy `.env.example` to `.env` and add `DATABASE_URL` and `GEMINI_API_KEY`. Then 
 ## Evals
 `npm run eval -- <app url>` runs the first 28 of the 40 intents in `data/intents.json` and writes `EVALS.md`.
 
-Latest run: 27/28 passed with 0 constraint violations. The one failure was a 504 timeout. Earlier runs scored 15/28 and 19/28, with several quota errors.
+Best run of 28: 27/28 with 0 constraint violations (saved in `EVALS.md`). A later run scored 26/28, with 2 model timeouts. A 40-intent run hit the free-tier quota: all 19 completed intents passed and the other 21 returned quota errors. Earlier runs scored 15/28 and 19/28.
 
 How to read the score:
 - Where the data has no safe match (no biryani in Delhi, no desserts in Mumbai), a refusal with an empty cart counts as a pass. I added this rule after seeing those failures.
