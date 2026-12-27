@@ -46,6 +46,7 @@ export async function POST(req: Request) {
         for (let step = 0; step < 10; step++) {
           const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${process.env.GEMINI_MODEL ?? "gemini-3.1-flash-lite"}:generateContent`, {
             method: "POST",
+            signal: AbortSignal.timeout(25_000),
             headers: { "content-type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY ?? "" },
             body: JSON.stringify({ systemInstruction: { parts: [{ text: SYSTEM }] }, contents, tools: [{ functionDeclarations: declarations }] }),
           });
