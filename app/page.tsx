@@ -27,7 +27,7 @@ export default function Home() {
     const body = signup ? { ...f, budget: Number(f.budget), allergens: f.allergens.split(",").map((a) => a.trim()).filter(Boolean) } : { email: f.email, password: f.password };
     const r = await fetch(`/api/auth/${signup ? "signup" : "login"}`, { method: "POST", body: JSON.stringify(body) });
     const d = await r.json().catch(() => ({}));
-    if (!d.token) return alert(r.status === 401 ? "Invalid login" : "Check your details (password needs 8+ characters).");
+    if (!d.token) return alert(r.status === 401 ? "Invalid login" : "Check your details (address 3+ characters, password 8+ characters).");
     localStorage.setItem("token", d.token);
     setToken(d.token);
   }
