@@ -4,6 +4,12 @@ import { db } from "../../../lib/db.ts";
 import { tools } from "../../../lib/tools.ts";
 import { mentionedAllergens, saidLargeYes, saidYes } from "../../../lib/agent-guard.ts";
 
+// A model call that hangs is dropped after 20 seconds and tried once more.
+async function fetchWithRetry(url: string, init: RequestInit) {
+  const attempt = () => fetch(url, { ...init, signal: AbortSignal.timeout(20_000) });
+  try { return await attempt(); } catch { return attempt(); }
+}
+
 export const maxDuration = 60;
 const SYSTEM = `You are Genie, Twiggy's food ordering agent. Use the tools; never invent dishes or prices.
 If the request is vague (e.g. "something nice", or "make it two" with an empty cart), ask exactly one short question.
@@ -44,9 +50,8 @@ export async function POST(req: Request) {
       try {
         let retried = false;
         for (let step = 0; step < 10; step++) {
-          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${process.env.GEMINI_MODEL ?? "gemini-3.1-flash-lite"}:generateContent`, {
+          const res = await fetchWithRetry(`https://generativelanguage.googleapis.com/v1beta/models/${process.env.GEMINI_MODEL ?? "gemini-3.1-flash-lite"}:generateContent`, {
             method: "POST",
-            signal: AbortSignal.timeout(25_000),
             headers: { "content-type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY ?? "" },
             body: JSON.stringify({ systemInstruction: { parts: [{ text: SYSTEM }] }, contents, tools: [{ functionDeclarations: declarations }] }),
           });
