@@ -52,6 +52,8 @@ export async function POST(req: Request) {
           const content = data.candidates?.[0]?.content;
           if (!content?.parts) throw new Error("Empty reply from the model. Try again.");
           contents.push(content);
+          const u = data.usageMetadata ?? {};
+          send({ usage: { input: u.promptTokenCount ?? 0, output: (u.candidatesTokenCount ?? 0) + (u.thoughtsTokenCount ?? 0) } });
           const calls = content.parts.filter((p: any) => p.functionCall);
           if (!calls.length) {
             send({ text: content.parts.map((p: any) => p.text ?? "").join("") });
