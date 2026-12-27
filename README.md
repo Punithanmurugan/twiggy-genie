@@ -26,3 +26,6 @@ Done: auth, commerce API, MCP server, Genie web app, eval script. Not built: pre
 
 ## AI usage log
 Claude wrote the initial schema, seed script, safety rules, API, MCP server, web app and eval script. Claude also diagnosed the eval failures and wrote the prompt and scoring changes.
+
+## Test login
+Email: `demo@twiggy.test`, password: `TwiggyDemo123` (Chennai, veg, budget 500). A shared demo account.
